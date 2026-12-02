@@ -15,9 +15,11 @@ prepare_bundle.py — ШАГ ДЛЯ УЧИТЕЛЯ/СБОРЩИКА, ВЫПОЛ�
 После этого папка arduino-data содержит весь компилятор и больше не требует
 интернета. Дальше запускайте `python build.py`.
 
-Версии можно закрепить переменными окружения (иначе берутся последние):
-    UNI_CLI_VERSION=1.5.1      версия arduino-cli
-    UNI_ESP32_CORE=3.3.10      версия ядра esp32:esp32
+Версии можно переопределить переменными окружения (по умолчанию — как в CI):
+    UNI_CLI_VERSION=1.5.1      версия arduino-cli (по умолчанию: последняя)
+    UNI_ESP32_CORE=3.3.10      версия ядра esp32:esp32 (по умолчанию: 3.3.10 —
+                               на 4.x библиотека UNI не собирается: удалён
+                               legacy-драйвер driver/pcnt.h)
     UNI_LIB_REF=v1.2.1         тег/ветка библиотеки UNI (для --libs)
 """
 
@@ -44,7 +46,7 @@ DL   = os.path.join(HERE, "arduino-downloads")
 ESP32_URL = "https://raw.githubusercontent.com/espressif/arduino-esp32/gh-pages/package_esp32_index.json"
 
 CLI_VERSION = os.environ.get("UNI_CLI_VERSION", "").strip() or "latest"
-ESP32_CORE  = os.environ.get("UNI_ESP32_CORE", "").strip()
+ESP32_CORE  = os.environ.get("UNI_ESP32_CORE", "").strip() or "3.3.10"
 UNI_LIB_URL = "https://github.com/uni-robotics/UNI.git"
 UNI_LIB_REF = os.environ.get("UNI_LIB_REF", "").strip()
 
